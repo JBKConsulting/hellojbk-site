@@ -1,0 +1,23 @@
+# Netlify settings for hellojbk.com. No build step: the site is plain HTML, CSS and JS in /site.
+[build]
+  publish = "site"
+
+# Old Wix address for the About page, so links people already have keep working.
+[[redirects]]
+  from = "/our-services"
+  to = "/about/"
+  status = 301
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    # PREVIEW ONLY: keeps the netlify.app preview out of search results.
+    # Delete this line at launch, in the same change that removes review mode.
+    X-Robots-Tag = "noindex"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+
+[[headers]]
+  for = "/assets/fonts/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"

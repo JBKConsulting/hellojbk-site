@@ -1,0 +1,12 @@
+/* REVIEW MODE: remove before launch (pre-launch check).
+   Highlights lines that changed from the live Wix copy. Delete this file,
+   review.js, and their two tags in each page. */
+.review-toggle{position:fixed;right:16px;bottom:16px;z-index:30;background:var(--ink);color:var(--cream);border:0;border-radius:999px;min-height:44px;padding:0 18px;font:600 14px/1 var(--sans);cursor:pointer;box-shadow:0 10px 24px -10px rgba(0,0,0,.5)}
+body.review .edited{background:linear-gradient(transparent 55%,rgba(255,201,60,.75) 55%);box-decoration-break:clone;-webkit-box-decoration-break:clone}
+body.review .added{background:linear-gradient(transparent 55%,rgba(255,107,26,.45) 55%);box-decoration-break:clone;-webkit-box-decoration-break:clone}
+body.review .process .added,body.review .process .edited{background:linear-gradient(transparent 55%,rgba(255,255,255,.6) 55%)}
+.legend{display:none;position:fixed;right:16px;bottom:72px;z-index:30;background:var(--white);border-radius:16px;padding:14px 16px;font-size:14px;box-shadow:0 10px 24px -10px rgba(0,0,0,.35);max-width:260px}
+body.review .legend{display:block}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:6px}
+
+@media(max-width:760px){.review-toggle{min-height:40px;font-size:13px;padding:0 14px}}

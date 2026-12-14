@@ -192,8 +192,20 @@ footer small{font-size:14px;opacity:.75}
 @media(max-width:760px){
   .hero .wrap,.lost .wrap{grid-template-columns:minmax(0,1fr)}
   .lost-art{max-width:200px;order:-1;justify-self:start}
-  .hero-art{max-width:300px;order:-1;justify-self:start}
-  .hero-art .b-sand,.hero-art .photo,.fam .b-sand,.fam .photo{border-radius:22px}
+  /* phone hero: headline, then a big photo, then the rest. The sand block drops out
+     and the blob shrinks to a small accent peeking out bottom right. */
+  .hero .wrap{gap:0}
+  .hero .wrap>div:first-child{display:contents}
+  .hero h1{order:1}
+  .hero .kicker{order:2}
+  .hero-art{order:3;aspect-ratio:auto;max-width:460px;justify-self:start;margin:6px 0 36px;padding:0 26px 26px 0}
+  .hero .lede{order:4}
+  .hero .ctas{order:5}
+  .hero-art .b-sand{display:none}
+  .hero-art .photo{position:relative;left:auto;top:auto;width:100%;height:auto;aspect-ratio:4/5}
+  .hero-art .blob{left:auto;top:auto;right:0;bottom:0;width:44%;height:36%}
+  .hero-art .hello{left:-8px;top:auto;bottom:44px}
+  .hero-art .photo,.fam .b-sand,.fam .photo{border-radius:22px}
   .nav ul li:not(:last-child){display:none}
   form{grid-template-columns:minmax(0,1fr)}
 }

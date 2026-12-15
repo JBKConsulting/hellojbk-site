@@ -82,7 +82,9 @@ header{position:sticky;top:0;z-index:20;background:rgba(252,247,242,.94);backdro
 .card .example{font-size:14.5px;line-height:1.6;color:var(--muted)}
 
 /* how I work (home) */
-.how .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(3,auto);column-gap:clamp(24px,3vw,48px);row-gap:0}
+.how .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(32px,5vw,80px);row-gap:0}
+.how .item:nth-child(-n+2){margin-bottom:44px}
+.how .item p{max-width:34em}
 .how .item{display:grid;grid-row:span 3;grid-template-rows:subgrid;row-gap:12px;align-content:start}
 .how .item h3{font-size:clamp(21px,1.9vw,24px);margin-top:4px}
 .how .item p{color:var(--muted)}
@@ -184,6 +186,7 @@ footer small{font-size:14px;opacity:.75}
   .cards,.how .grid{grid-template-columns:minmax(0,1fr);grid-template-rows:none;row-gap:20px}
   .card,.how .item{display:flex;flex-direction:column;grid-row:auto}
   .how .grid{row-gap:36px}
+  .how .item:nth-child(-n+2){margin-bottom:0}
   .meet .wrap,.contact .wrap,.story .wrap{grid-template-columns:minmax(0,1fr)}
   .fam{order:-1;max-width:440px}
   .br-wide{display:none}
@@ -192,18 +195,18 @@ footer small{font-size:14px;opacity:.75}
 @media(max-width:760px){
   .hero .wrap,.lost .wrap{grid-template-columns:minmax(0,1fr)}
   .lost-art{max-width:200px;order:-1;justify-self:start}
-  /* phone hero: headline, then a big photo, then the rest. The sand block drops out
+  /* phone hero: headline, paragraph and buttons, then the photo. The sand block drops out
      and the blob shrinks to a small accent peeking out bottom right. */
   .hero .wrap{gap:0}
   .hero .wrap>div:first-child{display:contents}
   .hero h1{order:1}
   .hero .kicker{order:2}
-  .hero-art{order:3;aspect-ratio:auto;max-width:460px;justify-self:start;margin:6px 0 36px;padding:0 26px 26px 0}
-  .hero .lede{order:4}
-  .hero .ctas{order:5}
+  .hero .lede{order:3}
+  .hero .ctas{order:4}
+  .hero-art{order:5;aspect-ratio:auto;max-width:360px;justify-self:start;margin:40px 0 0;padding:0 26px 0 0}
   .hero-art .b-sand{display:none}
   .hero-art .photo{position:relative;left:auto;top:auto;width:100%;height:auto;aspect-ratio:4/5}
-  .hero-art .blob{left:auto;top:auto;right:0;bottom:0;width:44%;height:36%}
+  .hero-art .blob{left:auto;top:auto;right:0;bottom:12%;width:44%;height:38%}
   .hero-art .hello{left:-8px;top:auto;bottom:44px}
   .hero-art .photo,.fam .b-sand,.fam .photo{border-radius:22px}
   .nav ul li:not(:last-child){display:none}

@@ -15,7 +15,7 @@
   --cream:#FCF7F2; --sand:#E7E1D7; --gold:#FFC93C; --orange:#FF6B1A;
   --forest:#235C38; --forest-dk:#1A4529; --ink:#121212; --muted:#4D4D4D; --white:#fff;
   --serif:"Playfair Display",Georgia,serif; --sans:"IBM Plex Sans",system-ui,-apple-system,Segoe UI,sans-serif;
-  --wrap:1180px;
+  --wrap:1440px;
 }
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:84px}
@@ -24,7 +24,7 @@ img{display:block;max-width:100%}
 a{color:inherit}
 h1,h2,h3{font-family:var(--serif);font-weight:900;line-height:1.08;margin:0;text-wrap:balance;letter-spacing:-.01em}
 p{margin:0}
-.wrap{max-width:var(--wrap);margin:0 auto;padding:0 max(5vw,20px)}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 max(4.5vw,20px)}
 .band{padding:clamp(56px,8vw,112px) 0}
 :focus-visible{outline:3px solid var(--orange);outline-offset:3px;border-radius:6px}
 
@@ -48,7 +48,7 @@ header{position:sticky;top:0;z-index:20;background:rgba(252,247,242,.94);backdro
 
 /* hero */
 .hero{padding:clamp(40px,6vw,80px) 0 clamp(56px,7vw,96px);overflow:clip}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,64px);align-items:center}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,112px);align-items:center}
 .hero h1{font-size:clamp(40px,5.2vw,64px)}
 .hero .kicker{font:700 italic clamp(24px,2.6vw,32px)/1.2 var(--serif);margin:20px 0 22px}
 .hero .lede{max-width:34em;color:var(--muted);font-size:18px}
@@ -57,7 +57,7 @@ header{position:sticky;top:0;z-index:20;background:rgba(252,247,242,.94);backdro
 /* hero composition (canvas option K): every piece is a % of a 540x600 box so it scales as one.
    The photo is a cutout: .cut-in clips it to the orange shape, .cut-top shows only what sits above
    the shape's top so the head breaks out of the frame. Both use the same image file. */
-.hero-art{position:relative;aspect-ratio:9/10;width:100%;max-width:540px;justify-self:center;transform:translateY(-4%)}
+.hero-art{position:relative;aspect-ratio:9/10;width:100%;max-width:600px;justify-self:center;transform:translateY(-4%)}
 .hero-art>*{position:absolute}
 .hero-art .drop,.hero-art .cut-in{left:11.11%;top:20.83%;width:88.89%;height:79.17%;border-radius:50% 50% 0 50%}
 .hero-art .drop{background:var(--orange)}
@@ -109,7 +109,7 @@ header{position:sticky;top:0;z-index:20;background:rgba(252,247,242,.94);backdro
 
 /* about teaser (home) */
 .meet{background:var(--forest);color:var(--cream)}
-.meet .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(32px,5vw,72px);align-items:center}
+.meet .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(32px,6vw,112px);align-items:center}
 .meet h2{font-size:clamp(36px,4.4vw,56px)}
 .meet h2 em{color:var(--gold);font-style:italic;font-weight:700}
 .meet p{font-size:19px;line-height:1.65;max-width:34em}
@@ -118,13 +118,13 @@ header{position:sticky;top:0;z-index:20;background:rgba(252,247,242,.94);backdro
 /* about page */
 .page-title{background:var(--gold);padding:clamp(36px,5vw,64px) 0}
 .page-title h1{font-size:clamp(44px,6vw,76px)}
-.story .wrap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(32px,5vw,72px);align-items:center}
+.story .wrap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(32px,6vw,112px);align-items:center}
 .story h2{font-size:clamp(32px,3.6vw,44px);margin-bottom:24px}
 .story p+p{margin-top:18px}
 .story p{max-width:31em}
 .br-wide{display:inline}
 /* about photos (canvas option N): a 640x664 box, every piece a % of it */
-.collage{position:relative;aspect-ratio:640/664;width:100%;max-width:600px;justify-self:center}
+.collage{position:relative;aspect-ratio:640/664;width:100%;max-width:660px;justify-self:center}
 .collage>*{position:absolute}
 .collage .tile{display:block}
 .collage .t-orange{left:54.69%;top:24.1%;width:21.88%;height:20.18%;border-radius:23%;background:var(--orange)}
@@ -167,7 +167,7 @@ header{position:sticky;top:0;z-index:20;background:rgba(252,247,242,.94);backdro
 
 /* contact */
 .contact{background:var(--gold)}
-.contact .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(32px,5vw,72px);align-items:start}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(32px,6vw,112px);align-items:start}
 .contact h2{font-size:clamp(36px,4.4vw,56px)}
 .contact .intro p{margin-top:16px;font-size:18px;max-width:26em}
 .contact .mail{display:inline-block;margin-top:18px;font-weight:600;font-size:18px}

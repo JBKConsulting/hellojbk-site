@@ -87,8 +87,8 @@ header{position:sticky;top:0;z-index:20;background:rgba(252,247,242,.94);backdro
 
 /* services: cards share rows through subgrid so every element lines up across the row */
 .services{background:var(--sand)}
-.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(4,auto);column-gap:clamp(16px,2vw,28px);row-gap:0}
-.card{background:var(--white);border-radius:28px;padding:clamp(24px,2.6vw,36px);display:grid;grid-row:span 4;grid-template-rows:subgrid;row-gap:14px;align-content:start}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(5,auto);column-gap:clamp(16px,2vw,28px);row-gap:0}
+.card{background:var(--white);border-radius:28px;padding:clamp(24px,2.6vw,36px);display:grid;grid-row:span 5;grid-template-rows:subgrid;row-gap:14px;align-content:start}
 .card h3{font-size:clamp(22px,2vw,26px);margin-top:6px}
 .card .what{font-size:15.5px;line-height:1.6}
 .card .label{display:block;padding-top:18px;margin-top:8px;border-top:2px dashed var(--sand);font:700 italic 18px/1.2 var(--serif);color:var(--forest);align-self:start}

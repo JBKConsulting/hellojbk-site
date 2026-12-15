@@ -203,11 +203,11 @@ footer small{font-size:14px;opacity:.75}
   .hero .kicker{order:2}
   .hero .lede{order:3}
   .hero .ctas{order:4}
-  .hero-art{order:5;aspect-ratio:auto;max-width:360px;justify-self:start;margin:40px 0 0;padding:0 26px 0 0}
+  .hero-art{order:5;aspect-ratio:auto;max-width:400px;justify-self:start;margin:40px 0 0;padding:0 48px 0 32px}
   .hero-art .b-sand{display:none}
   .hero-art .photo{position:relative;left:auto;top:auto;width:100%;height:auto;aspect-ratio:4/5}
-  .hero-art .blob{left:auto;top:auto;right:0;bottom:12%;width:44%;height:38%}
-  .hero-art .hello{left:-8px;top:auto;bottom:44px}
+  .hero-art .blob{left:auto;top:auto;right:-6px;bottom:10%;width:50%;height:42%}
+  .hero-art .hello{left:0;top:auto;bottom:44px}
   .hero-art .photo,.fam .b-sand,.fam .photo{border-radius:22px}
   .nav ul li:not(:last-child){display:none}
   form{grid-template-columns:minmax(0,1fr)}

@@ -49,6 +49,27 @@
   });
 })();
 
+// Phone menu: at 760px and below, Services and About fold into a drop-down behind the menu button.
+// The button stays hidden without JavaScript, so the bar falls back to just Let's chat (links are in the footer).
+(() => {
+  const header = document.querySelector('header');
+  const btn = header && header.querySelector('.menu-btn');
+  if (!btn) return;
+  btn.hidden = false;
+  const set = open => {
+    header.classList.toggle('menu-open', open);
+    btn.setAttribute('aria-expanded', open);
+    btn.setAttribute('aria-label', open ? 'Close menu' : 'Menu');
+  };
+  btn.addEventListener('click', () => set(!header.classList.contains('menu-open')));
+  header.querySelectorAll('.nav-links a').forEach(a => a.addEventListener('click', () => set(false)));
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && header.classList.contains('menu-open')) { set(false); btn.focus(); }
+  });
+  document.addEventListener('click', e => { if (!header.contains(e.target)) set(false); });
+  matchMedia('(min-width: 761px)').addEventListener('change', e => { if (e.matches) set(false); });
+})();
+
 // Motion: soft build-on as things scroll into view, once per page load. The <head> script only adds
 // .js-anim when the visitor hasn't asked for reduced motion; without it, everything shows as is.
 (() => {

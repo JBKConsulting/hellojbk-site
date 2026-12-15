@@ -43,5 +43,5 @@ Then open http://localhost:8000.
 
 - Remove review mode: delete `assets/css/review.css` and `assets/js/review.js`, and the two lines marked `REVIEW MODE` in each page. Then strip the `edited` and `added` classes.
 - Delete the `X-Robots-Tag = "noindex"` line in `netlify.toml`.
-- Wire the contact form to Netlify Forms and remove the "Preview only" note.
+- Contact form is wired to Netlify Forms (Dec 15). Netlify needs form detection on, and an email notification to jess@hellojbk.com set under Forms › contact.
 - Testimonials stay hidden unless approved in writing.

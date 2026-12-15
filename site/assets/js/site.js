@@ -1,13 +1,12 @@
-// Contact form: front-end check only for now. Netlify Forms gets wired up in
-// setup step 5; until then nothing is sent anywhere.
+// Contact form: Netlify Forms. The form is plain HTML that Netlify picks up at publish time
+// (data-netlify), so it still submits without JavaScript. With JavaScript it posts in place and shows a
+// note under the button. Off Netlify (the claude.ai staging copy) nothing is sent.
 (() => {
   const form = document.getElementById('contact-form');
   if (!form) return;
-  form.addEventListener('submit', e => {
-    e.preventDefault();
-    const missing = [...form.querySelectorAll('[required]')].filter(i =>
-      !i.value.trim() || (i.type === 'email' && !/^\S+@\S+\.\S+$/.test(i.value)));
-    form.querySelectorAll('input').forEach(i => (i.style.borderColor = ''));
+  const live = /(^|\.)hellojbk\.com$|\.netlify\.app$/.test(location.hostname);
+  const btn = form.querySelector('button[type="submit"]');
+  const say = text => {
     let done = form.querySelector('.form-done');
     if (!done) {
       done = document.createElement('p');
@@ -15,13 +14,38 @@
       done.setAttribute('role', 'status');
       form.appendChild(done);
     }
+    done.textContent = text;
+  };
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    const missing = [...form.querySelectorAll('[required]')].filter(i =>
+      !i.value.trim() || (i.type === 'email' && !/^\S+@\S+\.\S+$/.test(i.value)));
+    form.querySelectorAll('input').forEach(i => (i.style.borderColor = ''));
     if (missing.length) {
       missing.forEach(i => (i.style.borderColor = '#FF6B1A'));
       missing[0].focus();
-      done.textContent = 'A few fields need a second look.';
+      say('A few fields need a second look.');
       return;
     }
-    done.textContent = 'Looks good. In the live version, this is where your note would land in Jess’s inbox.';
+    if (!live) {
+      say('Staging copy: nothing was sent. On the live site, this lands in Jess’s inbox.');
+      return;
+    }
+    btn.disabled = true;
+    say('Sending…');
+    try {
+      const res = await fetch('/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: new URLSearchParams(new FormData(form)).toString()
+      });
+      if (!res.ok) throw new Error(res.status);
+      form.reset();
+      say('Thanks, it’s in my inbox. I’ll get back to you within two business days.');
+    } catch {
+      btn.disabled = false;
+      say('That didn’t go through. Try again, or email me at jess@hellojbk.com.');
+    }
   });
 })();
 

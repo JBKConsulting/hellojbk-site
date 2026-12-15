@@ -185,7 +185,7 @@ fieldset{border:0;padding:0;margin:0;grid-column:1/-1}
 .chips input:checked+label{background:var(--forest);border-color:var(--forest);color:var(--white)}
 .chips input:focus-visible+label{outline:3px solid var(--orange);outline-offset:2px}
 form .btn{grid-column:1/-1;justify-self:start}
-.form-note{grid-column:1/-1;font-size:14px;color:var(--muted)}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .form-done{grid-column:1/-1;background:var(--white);border-radius:14px;padding:14px 16px;font-weight:500}
 
 /* footer */

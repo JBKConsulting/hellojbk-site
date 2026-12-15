@@ -116,7 +116,7 @@ header{position:sticky;top:0;z-index:20;background:rgba(252,247,242,.94);backdro
 
 /* about: things I've built (draft placeholder; copy from the MVP copy doc) */
 .built{background:var(--sand)}
-.built-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2vw,24px);list-style:none;margin:0;padding:0}
+.built-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2vw,24px);list-style:none;margin:0;padding:0;grid-auto-rows:1fr}
 .built-grid li{background:var(--white);border-radius:28px;padding:clamp(24px,2.6vw,36px)}
 .built-grid h3{font-size:clamp(21px,1.9vw,24px);margin-bottom:12px}
 .built-grid p{font-size:15.5px;line-height:1.6;color:var(--muted)}
@@ -179,8 +179,8 @@ footer small{font-size:14px;opacity:.75}
 .lost-art .blob{left:30%;top:30%;width:70%;height:70%;background:var(--orange);border-radius:45% 55% 40% 60%/55% 45% 55% 45%;display:grid;place-items:center;font:900 clamp(44px,6vw,72px)/1 var(--serif);color:var(--ink)}
 
 @media(max-width:1000px){
-  .steps{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:none;row-gap:16px}
-  .step{display:flex;flex-direction:column;grid-row:auto}
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:none;row-gap:0}
+  .step{margin-bottom:16px}
 }
 @media(max-width:900px){
   .cards,.how .grid{grid-template-columns:minmax(0,1fr);grid-template-rows:none;row-gap:20px}
@@ -214,4 +214,5 @@ footer small{font-size:14px;opacity:.75}
 }
 @media(max-width:560px){
   .steps{grid-template-columns:minmax(0,1fr)}
+  .step{display:flex;flex-direction:column;grid-row:auto}
 }

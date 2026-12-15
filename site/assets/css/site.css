@@ -139,10 +139,12 @@ header{position:sticky;top:0;z-index:20;background:rgba(252,247,242,.94);backdro
 .collage .a5{left:95.31%;top:96.39%;width:3.44%}
 .collage .a6{left:46.88%;top:.6%;width:2.19%}
 
-/* about: things I've built (draft placeholder; copy from the MVP copy doc) */
+/* about: things I've built. Kalderos is the lead card, full width */
 .built{background:var(--sand)}
-.built-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2vw,24px);list-style:none;margin:0;padding:0;grid-auto-rows:1fr}
+.built-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2vw,24px);list-style:none;margin:0;padding:0}
 .built-grid li{background:var(--white);border-radius:28px;padding:clamp(24px,2.6vw,36px)}
+.built-grid li.lead{grid-column:1/-1}
+.built-grid li.lead p{max-width:52em}
 .built-grid h3{font-size:clamp(21px,1.9vw,24px);margin-bottom:12px}
 .built-grid p{font-size:15.5px;line-height:1.6;color:var(--muted)}
 

@@ -75,7 +75,7 @@
 (() => {
   const root = document.documentElement;
   if (!root.classList.contains('js-anim')) return;
-  const sel = '.page-title h1, .hero h1, .hero .kicker, .hero .lede, .hero .ctas, .sec-head, .card, .how .item, .how .more, .meet .wrap > *, .story h2, .story p, .built-grid li, .step, .contact .intro, #contact-form, .lost .wrap > :not(.lost-art)';
+  const sel = '.page-title h1, .hero h1, .hero .kicker, .hero .lede, .hero .ctas, .sec-head, .card, .how .item, .band .more, .meet .wrap > *, .story h2, .story p, .built-grid li, .step, .contact .intro, #contact-form, .lost .wrap > :not(.lost-art)';
   const items = [...document.querySelectorAll(sel)];
   // a short stagger between neighbours that share a parent (cards in a row, steps, paragraphs)
   items.forEach(el => {

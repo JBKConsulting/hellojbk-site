@@ -171,7 +171,7 @@ header{position:sticky;top:0;z-index:20;background:rgba(252,247,242,.94);backdro
 .process .more{margin-top:28px}
 .steps{list-style:none;margin:0;padding:0;border-bottom:2px solid var(--ink)}
 .step{display:grid;grid-template-columns:88px minmax(0,1.25fr) minmax(0,1fr);column-gap:clamp(24px,3vw,40px);padding:30px 0;border-top:2px solid var(--ink)}
-.step .num{font:900 44px/1 var(--serif)}
+.step .num{font:900 44px/1 var(--serif);color:var(--orange)}
 .step h3{font-size:26px;margin-bottom:8px}
 .step p{font-size:15.5px;line-height:1.55;color:var(--muted)}
 .step .get{font-size:16px;line-height:1.5;font-weight:500;color:var(--ink)}

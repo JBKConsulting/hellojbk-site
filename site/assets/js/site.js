@@ -47,7 +47,7 @@
       });
       if (!res.ok) throw new Error(res.status);
       form.reset();
-      say('Thanks, it’s in my inbox. I’ll get back to you within two business days.');
+      say('Thanks, it’s in my inbox. I’ll be in touch soon.');
     } catch {
       btn.disabled = false;
       say('That didn’t go through. Try again, or email me at jess@hellojbk.com.');

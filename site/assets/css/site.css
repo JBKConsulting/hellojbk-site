@@ -159,9 +159,13 @@ header{position:sticky;top:0;z-index:20;background:rgba(252,247,242,.94);backdro
 /* about: things I've built. Kalderos is the lead card, full width */
 .built{background:var(--sand)}
 .built-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2vw,24px);list-style:none;margin:0;padding:0}
-.built-grid li{background:var(--white);border-radius:28px;padding:clamp(24px,2.6vw,36px)}
-.built-grid li.lead{grid-column:1/-1}
-.built-grid li.lead p{max-width:52em}
+.built-grid > li{background:var(--white);border-radius:28px;padding:clamp(24px,2.6vw,36px)}
+.built-grid > li.lead{grid-column:1/-1}
+.built-grid > li.lead p{max-width:52em}
+.built-grid .tags{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0 0 16px;padding:0}
+.tag{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;line-height:1;padding:6px 12px;border-radius:999px;border:1.5px solid var(--sand);color:var(--ink)}
+.tag-svc{background:var(--sand);border-color:var(--sand);padding-left:8px}
+.tag .tag-icon{width:20px;height:20px;flex:none}
 .built-grid h3{font-size:clamp(21px,1.9vw,24px);margin-bottom:12px}
 .built-grid p{font-size:15.5px;line-height:1.6;color:var(--muted)}
 
@@ -227,8 +231,8 @@ footer small{font-size:14px;opacity:.75}
 /* motion (Dec 15): soft build-on, once per page load. An inline script in each page's <head> adds
    .js-anim to <html> only when the visitor hasn't asked for reduced motion, and removes it again
    if site.js never runs, so nothing stays hidden. site.js adds .in as each piece scrolls into view. */
-.js-anim :is(.page-title h1,.hero h1,.hero .kicker,.hero .lede,.hero .ctas,.sec-head,.card,.how .item,.band .more,.meet .wrap > *,.story h2,.story p,.built-grid li,.step,.contact .intro,#contact-form,.lost .wrap > :not(.lost-art)){opacity:0;transform:translateY(14px);transition:opacity .7s ease var(--d,0s),transform .9s cubic-bezier(.2,.7,.2,1) var(--d,0s)}
-.js-anim :is(.page-title h1,.hero h1,.hero .kicker,.hero .lede,.hero .ctas,.sec-head,.card,.how .item,.band .more,.meet .wrap > *,.story h2,.story p,.built-grid li,.step,.contact .intro,#contact-form,.lost .wrap > :not(.lost-art)).in{opacity:1;transform:none}
+.js-anim :is(.page-title h1,.hero h1,.hero .kicker,.hero .lede,.hero .ctas,.sec-head,.card,.how .item,.band .more,.meet .wrap > *,.story h2,.story p,.built-grid > li,.step,.contact .intro,#contact-form,.lost .wrap > :not(.lost-art)){opacity:0;transform:translateY(14px);transition:opacity .7s ease var(--d,0s),transform .9s cubic-bezier(.2,.7,.2,1) var(--d,0s)}
+.js-anim :is(.page-title h1,.hero h1,.hero .kicker,.hero .lede,.hero .ctas,.sec-head,.card,.how .item,.band .more,.meet .wrap > *,.story h2,.story p,.built-grid > li,.step,.contact .intro,#contact-form,.lost .wrap > :not(.lost-art)).in{opacity:1;transform:none}
 /* photo layouts: photos land first, then the colour shapes, then the sparkles pop, then the Hi tag */
 .js-anim :is(.hero-art,.collage)>*{opacity:0;transition:opacity .7s ease var(--d,0s),transform .9s cubic-bezier(.2,.7,.2,1) var(--d,0s)}
 .js-anim :is(.hero-art .cut-in,.hero-art .cut-top,.collage .pic){transform:translateY(18px)}

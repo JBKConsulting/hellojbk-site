@@ -158,12 +158,13 @@
       <div class="field"><label for="em">Email<span class="req" aria-hidden="true">*</span></label><input id="em" name="email" type="email" autocomplete="email" required></div>
       <div class="field"><label for="co">Company<span class="req" aria-hidden="true">*</span></label><input id="co" name="company" autocomplete="organization" required></div>
       <fieldset>
-        <legend>What do you want to talk about?</legend>
+        <legend>What do you want to talk about? <span class="hint">Pick any that fit.</span></legend>
+        <input type="hidden" name="topic" value="">
         <div class="chips">
-          <input type="radio" name="topic" id="t1" value="systems" checked><label for="t1">Connecting your systems</label>
-          <input type="radio" name="topic" id="t2" value="playbook"><label for="t2">Building a playbook</label>
-          <input type="radio" name="topic" id="t3" value="launch"><label for="t3">Launching something new</label>
-          <input type="radio" name="topic" id="t4" value="other"><label for="t4">Something else</label>
+          <input type="checkbox" name="topic[]" id="t1" value="Connecting your systems"><label for="t1">Connecting your systems</label>
+          <input type="checkbox" name="topic[]" id="t2" value="Building a playbook"><label for="t2">Building a playbook</label>
+          <input type="checkbox" name="topic[]" id="t3" value="Launching something new"><label for="t3">Launching something new</label>
+          <input type="checkbox" name="topic[]" id="t4" value="Something else"><label for="t4">Something else</label>
         </div>
       </fieldset>
       <div class="field full"><label for="msg" class="added">What's going on? (optional)</label><textarea id="msg" name="message"></textarea></div>

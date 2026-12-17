@@ -37,7 +37,13 @@
       const res = await fetch('/', {
         method: 'POST',
         headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-        body: new URLSearchParams(new FormData(form)).toString()
+        body: (() => {
+          // checkbox picks go out as one readable line in "topic" (Netlify keeps only the last of same-named values)
+          const data = new FormData(form);
+          data.set('topic', data.getAll('topic[]').join(', ') || 'Not specified');
+          data.delete('topic[]');
+          return new URLSearchParams(data).toString();
+        })()
       });
       if (!res.ok) throw new Error(res.status);
       form.reset();

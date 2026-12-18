@@ -11,9 +11,6 @@
 [[headers]]
   for = "/*"
   [headers.values]
-    # PREVIEW ONLY: keeps the netlify.app preview out of search results.
-    # Delete this line at launch, in the same change that removes review mode.
-    X-Robots-Tag = "noindex"
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"
 
